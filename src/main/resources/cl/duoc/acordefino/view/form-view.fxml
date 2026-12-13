@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.acordefino.controller.FormularioController"
+      stylesheets="@../css/acordefino.css" styleClass="raiz"
+      spacing="12" prefWidth="780">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Registrar instrumento" styleClass="titulo"/>
+
+    <HBox spacing="24">
+
+        <!-- Columna izquierda: instrumento y datos propios -->
+        <VBox spacing="10" prefWidth="370" minWidth="370">
+            <Label text="Datos del instrumento" styleClass="seccion"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Código de orden" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="AF-XXX-000" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Tipo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Marca" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Modelo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtModelo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Año (1920-2026)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAnio" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Estado" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <Label fx:id="lblEstado" styleClass="estado-fijo" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+
+            <VBox fx:id="panelGuitarra" spacing="6">
+                <Label text="Datos de la guitarra" styleClass="seccion"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Tipo de guitarra" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbTipoGuitarra" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Cuerdas (6-12)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCuerdas" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <VBox fx:id="panelViolin" spacing="6">
+                <Label text="Datos del violín" styleClass="seccion"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Tamaño" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbTamano" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Madera de la tapa" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbMadera" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <VBox fx:id="panelSaxofon" spacing="6">
+                <Label text="Datos del saxofón" styleClass="seccion"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Afinación" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbAfinacion" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Zapatillas (0-25)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtZapatillas" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+        </VBox>
+
+        <!-- Columna derecha: músico propietario -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="Músico propietario" styleClass="seccion"/>
+            <Label text="Músico registrado"/>
+            <ComboBox fx:id="cbMusico" promptText="Seleccione un músico" maxWidth="Infinity"/>
+            <Separator/>
+            <CheckBox fx:id="chkMusicoNuevo" text="Registrar músico nuevo"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="90"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRut" promptText="12.345.678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefono" promptText="9 dígitos" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblError" styleClass="mensaje-error" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button text="Guardar" styleClass="boton-primario" defaultButton="true" prefWidth="110"
+                onAction="#onGuardar"/>
+        <Button text="Cancelar" cancelButton="true" prefWidth="110" onAction="#onCancelar"/>
+    </HBox>
+</VBox>
